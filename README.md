@@ -6,14 +6,15 @@ Personal agent skills.
 
 | Skill | Description |
 | --- | --- |
-| [commit](skills/commit/) | Creates local Git commits in logical units when a clear Theory backs the diff. |
+| [commit](skills/commit/) | Creates local Git commits in logical units without fabricating Theory. |
 | [create-pr](skills/create-pr/) | Creates or updates GitHub pull requests once a coherent Theory backs the branch. |
+| [doc-vocabulary](skills/doc-vocabulary/) | Enforces unified technical vocabulary, reader density, and unambiguous Japanese terminology. |
 | [extensible-by-design](skills/extensible-by-design/) | Reviews boundaries between core, extensions, configuration, and agent instructions. |
 | [public-text](skills/public-text/) | Applies audience, author-voice, and redaction rules to text visible to others. |
 | [reframe](skills/reframe/) | Breaks tunnel vision with a cold-eye probe across Essential Complexity, Desirable Difficulty, and Theory Building. |
 | [simplify](skills/simplify/) | Simplifies code and removes remnants without changing behavior or fabricating abstractions. |
 | [toolchain](skills/toolchain/) | Applies personal tool-pinning, CI, repository-infra, and GitHub App conventions. |
-| [triage-review](skills/triage-review/) | Verifies AI review feedback against primary evidence and current scope without fabricating Theory. |
+| [triage-review](skills/triage-review/) | Verifies AI review feedback against primary evidence and scope without fabricating Theory. |
 
 ## Maintenance
 
