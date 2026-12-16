@@ -6,15 +6,14 @@ Personal agent skills.
 
 | Skill | Description |
 | --- | --- |
-| [adversarial-verify](skills/adversarial-verify/) | Probes code for edge cases, failure paths, security issues, and concurrency bugs. |
-| [commit](skills/commit/) | Creates Git commits in logical units. |
-| [create-pr](skills/create-pr/) | Creates or updates GitHub pull requests from committed changes. |
+| [commit](skills/commit/) | Creates local Git commits in logical units when a clear Theory backs the diff. |
+| [create-pr](skills/create-pr/) | Creates or updates GitHub pull requests once a coherent Theory backs the branch. |
 | [extensible-by-design](skills/extensible-by-design/) | Reviews boundaries between core, extensions, configuration, and agent instructions. |
-| [github-clone-workspace](skills/github-clone-workspace/) | Clones public GitHub repositories into temporary workspaces for inspection. |
-| [proofread](skills/proofread/) | Reviews prose for AI writing tropes and suggests rewrites. |
-| [prune-tests](skills/prune-tests/) | Removes low-value tests while preserving regression protection. |
-| [simplify](skills/simplify/) | Simplifies code without changing behavior. |
-| [triage-review](skills/triage-review/) | Verifies AI review feedback and applies valid fixes. |
+| [public-text](skills/public-text/) | Applies audience, author-voice, and redaction rules to text visible to others. |
+| [reframe](skills/reframe/) | Breaks tunnel vision with a cold-eye probe across Essential Complexity, Desirable Difficulty, and Theory Building. |
+| [simplify](skills/simplify/) | Simplifies code and removes remnants without changing behavior or fabricating abstractions. |
+| [toolchain](skills/toolchain/) | Applies personal tool-pinning, CI, repository-infra, and GitHub App conventions. |
+| [triage-review](skills/triage-review/) | Verifies AI review feedback against primary evidence and current scope without fabricating Theory. |
 
 ## Maintenance
 

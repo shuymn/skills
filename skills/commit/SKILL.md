@@ -10,28 +10,34 @@ Commit only on an explicit request (`/commit` or equivalent). Do not push, creat
 
 ## Interface
 
-- `--english` / `--japanese`: subject language; type and scope remain English. Without either, match recent commit subjects, falling back to the user's language and repository context.
-- `--branch`: create a descriptive `<type>/<descriptive-name>` branch before staging.
-- `--base=<branch>`: with `--branch`, switch to this base before creating the branch; otherwise the base is the current branch. Never discard changes to switch branches.
+- `--english` / `--japanese`: subject language; type and scope remain English. Without either, match recent commit subjects, falling back to English for public repositories and the user's language otherwise.
+- `--branch`: create a descriptive `<type>/<descriptive-name>` branch from the current `HEAD` (e.g., `git switch -c`) before staging. Do not switch base branches in place; base-branch isolation belongs to worktrees (`git wt`).
 
-## Commit contract
+## Theory Gate (Never Fabricate Theory)
 
-Inspect live `git status --short`, `git diff`, `git diff --cached`, and recent commit subjects. Inspect untracked files or their file types too; report any excluded files and why. Preserve unrelated work and pre-existing staging; do not silently include it in a commit outside the requested scope.
+Inspect live `git status --short`, `git diff`, `git diff --cached`, recent commit subjects, and untracked files.
 
-Group changes by purpose and independent revertibility. Keep a fix with its regression test; split unrelated fixes or independently useful refactors. A cross-cutting but inseparable change can be one unscoped commit. Ask only if scope or grouping remains materially ambiguous after inspection.
+Before staging or drafting messages, verify that the intended changes carry a clear, coherent **Theory**—why this structure and boundary solve the problem—grounded in verified code, tests, and conversation:
 
-Stage explicit paths, then inspect the full cached diff before each commit. For files containing multiple logical changes, read [partial staging](references/examples.md#partial-staging), relative to this skill directory. Do not commit unrelated staged changes just because they are already in the index.
+- Never invent post-hoc rationalizations or dress up muddled diffs with fluent commit subjects.
+- If the working tree contains exploratory patch-soup, remnants of abandoned approaches, stacked ad-hoc workarounds, or changes whose rationale cannot be stated honestly from primary evidence, **stop without creating any commits** and escalate to the human: explain what is muddled or unestablished, and propose discarding the changes and clean-building from settled Theory (or clarifying the missing intent) rather than packaging noise into Git history.
 
-Use `type(scope): subject` or `type: subject`:
+## Commit Contract
+
+Preserve unrelated work and pre-existing staging; report excluded files and why. Group coherent changes by purpose and independent revertibility: keep a fix with its regression test, and split unrelated fixes or independently useful refactors. A cross-cutting but inseparable change can be one unscoped commit.
+
+Stage explicit paths, then inspect the full cached diff before each commit. For files containing multiple distinct, well-understood logical changes, read [partial staging](references/examples.md#partial-staging), relative to this skill directory. Do not commit unrelated staged changes just because they are already in the index.
+
+Follow `public-text` principles when the repository is visible to others (write in the author's voice without agent persona or session logs). Use `type(scope): subject` or `type: subject`:
 - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `build`, `ci`.
-- When drafting a new commit, aim for about 50 characters for the full subject line, including the type and any scope. No trailing period. English uses lowercase imperative wording; Japanese uses である調 and katakana for technical terms.
-- Scope, if present, names one area. Multiple scopes or English `and` signal a grouping review, not an automatic split of an inseparable change.
+- Aim for ~50 characters for the full subject line, with no trailing period. English uses lowercase imperative wording; Japanese uses である調 and katakana for technical terms.
+- Scope, if present, names one area.
 
-Run relevant repository checks for the intended changes, reusing valid results when nothing affecting them has changed. Review the staged diff again after any repair or hook modification. Commit each intended unit and verify the resulting commit and remaining status. Continue until the requested scope is committed or a concrete blocker remains.
+Run relevant repository checks for the intended changes, reusing valid results when nothing affecting them has changed. Review the staged diff again after any hook modification. Commit each intended unit and verify the resulting commit and remaining status.
 
-## Recovery and output
+## Recovery and Output
 
-- Never discard work with `git restore`, `git reset`, `git checkout --`, forced checkout/switch, or `git clean` while splitting. If index recovery would alter pre-existing staging, ask for direction unless already authorized.
+- Never silently wipe working-tree files while staging. If index recovery would alter pre-existing staging, ask for direction.
 - For hook failures, inspect the error, repair in-scope local issues, validate, and retry. Never bypass hooks; report failures requiring outside scope or user action.
-- For signing failures, report the exact error and stop committing. Do not change signing configuration or bypass signing.
+- For signing failures, report the exact error and stop committing without altering signing settings.
 - Report commit hashes and subjects, checks performed, and remaining/excluded changes or blockers. Wrap paths/code containing `@` in backticks in reports.
